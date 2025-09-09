@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Fullstack Developer</title>
+  <style>
+    /* ==== Global Reset ==== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #0d0d0d;
+      color: #f0f0f0;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==== Navbar ==== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: fixed;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    nav h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #00ffcc;
+      animation: glow 2s infinite alternate;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #00ffcc;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00ffcc; }
+      to { text-shadow: 0 0 20px #00ffcc, 0 0 30px #00cc99; }
+    }
+
+    /* ==== Hero Section ==== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 span {
+      color: #00ffcc;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      opacity: 0.8;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      border: 2px solid #00ffcc;
+      border-radius: 30px;
+      transition: 0.3s;
+      color: #00ffcc;
+      font-weight: 500;
+    }
+
+    .btn:hover {
+      background: #00ffcc;
+      color: #0d0d0d;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #00ffcc;
+    }
+
+    /* ==== Skills Section ==== */
+    .skills {
+      padding: 80px 50px;
+      background: #121212;
+    }
+
+    .skills h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .skills h2::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 3px;
+      background: #00ffcc;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -10px;
+    }
+
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .skill-card {
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 20px #00ffcc;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 10px;
+      color: #00ffcc;
+    }
+
+    /* ==== Footer ==== */
+    footer {
+      background: #0b0b0b;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    footer span {
+      color: #00ffcc;
+    }
+
+    /* ==== Scroll Animation ==== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>MyPortfolio</h1>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h2>Hi, I'm <span>Fullstack Developer</span></h2>
+    <p>I specialize in <b>Programming</b>, <b>MERN Stack</b>, <b>Mobile App Development</b>, and building scalable fullstack solutions with modern technologies.</p>
+    <a href="#skills" class="btn">View My Skills</a>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="skills" id="skills">
+    <h2>My Specializations</h2>
+    <div class="skills-container">
+      <div class="skill-card fade-in">
+        <h3>Programming</h3>
+        <p>Strong foundation in algorithms, data structures, and problem-solving skills using modern programming languages.</p>
+      </div>
+      <div class="skill-card fade-in">
+        <h3>Fullstack Development</h3>
+        <p>Expert in creating scalable web applications with seamless integration between frontend and backend.</p>
+      </div>
+      <div class="skill-card fade-in">
+        <h3>MERN Stack</h3>
+        <p>Proficient in MongoDB, Express, React, and Node.js for modern, high-performance web solutions.</p>
+      </div>
+      <div class="skill-card fade-in">
+        <h3>Mobile App Development</h3>
+        <p>Experience building cross-platform mobile applications with smooth UI and optimized performance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>Made with ❤️ by <span>You</span> | &copy; 2025</p>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    const faders = document.querySelectorAll(".fade-in");
+    const appearOptions = { threshold: 0.2 };
+
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => appearOnScroll.observe(fader));
+  </script>
+</body>
+</html>
